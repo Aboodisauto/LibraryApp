@@ -1,0 +1,92 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_Orders_Insert
+    @book_date DATE,
+    @arrival_date DATE = NULL,
+    @total_cost MONEY,
+    @branch_id INT,
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.Orders (book_date, arrival_date, total_cost, branch_id)
+        VALUES (@book_date, @arrival_date, @total_cost, @branch_id);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Orders_Update
+    @id INT,
+    @book_date DATE,
+    @arrival_date DATE = NULL,
+    @total_cost MONEY,
+    @branch_id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.Orders
+        SET book_date = @book_date,
+            arrival_date = @arrival_date,
+            total_cost = @total_cost,
+            branch_id = @branch_id
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE PROCEDURE dbo.sp_Orders_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.Orders
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Orders_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, book_date, arrival_date, total_cost, branch_id
+        FROM dbo.Orders
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Orders_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, book_date, arrival_date, total_cost, branch_id
+        FROM dbo.Orders;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO

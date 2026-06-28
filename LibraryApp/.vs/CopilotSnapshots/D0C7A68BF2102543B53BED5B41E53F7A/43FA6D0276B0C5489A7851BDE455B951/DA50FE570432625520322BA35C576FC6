@@ -1,0 +1,98 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_Items_Insert
+    @item_name NVARCHAR(500),
+    @item_price MONEY,
+    @item_image NVARCHAR(MAX),
+    @item_description NVARCHAR(MAX) = NULL,
+    @item_cost MONEY,
+    @category_id INT,
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.Items (item_name, item_price, item_image, item_description, item_cost, category_id)
+        VALUES (@item_name, @item_price, @item_image, @item_description, @item_cost, @category_id);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Items_Update
+    @id INT,
+    @item_name NVARCHAR(500),
+    @item_price MONEY,
+    @item_image NVARCHAR(MAX),
+    @item_description NVARCHAR(MAX) = NULL,
+    @item_cost MONEY,
+    @category_id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.Items
+        SET item_name = @item_name,
+            item_price = @item_price,
+            item_image = @item_image,
+            item_description = @item_description,
+            item_cost = @item_cost,
+            category_id = @category_id
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Items_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.Items
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Items_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, item_name, item_price, item_image, item_description, item_cost, category_id
+        FROM dbo.Items
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Items_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, item_name, item_price, item_image, item_description, item_cost, category_id
+        FROM dbo.Items;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO

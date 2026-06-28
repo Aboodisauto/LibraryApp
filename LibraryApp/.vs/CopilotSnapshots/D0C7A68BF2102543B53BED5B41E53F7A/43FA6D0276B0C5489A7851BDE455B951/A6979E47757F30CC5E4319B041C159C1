@@ -1,0 +1,89 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_OrderItems_Insert
+    @item_id INT,
+    @quantity INT,
+    @order_id INT,
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.OrderItems (item_id, quantity, order_id)
+        VALUES (@item_id, @quantity, @order_id);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_OrderItems_Update
+    @id INT,
+    @item_id INT,
+    @quantity INT,
+    @order_id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.OrderItems
+        SET item_id = @item_id,
+            quantity = @quantity,
+            order_id = @order_id
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_OrderItems_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.OrderItems
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_OrderItems_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, item_id, quantity, order_id
+        FROM dbo.OrderItems
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_OrderItems_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, item_id, quantity, order_id
+        FROM dbo.OrderItems;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO

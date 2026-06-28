@@ -1,0 +1,95 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_Sales_Insert
+    @date DATE,
+    @user_id INT,
+    @paid_price MONEY,
+    @branch_id INT,
+    @payment_method INT,
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.Sales ([date], user_id, paid_price, branch_id, payment_method)
+        VALUES (@date, @user_id, @paid_price, @branch_id, @payment_method);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Sales_Update
+    @id INT,
+    @date DATE,
+    @user_id INT,
+    @paid_price MONEY,
+    @branch_id INT,
+    @payment_method INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.Sales
+        SET [date] = @date,
+            user_id = @user_id,
+            paid_price = @paid_price,
+            branch_id = @branch_id,
+            payment_method = @payment_method
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Sales_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.Sales
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Sales_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, [date], user_id, paid_price, branch_id, payment_method
+        FROM dbo.Sales
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Sales_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, [date], user_id, paid_price, branch_id, payment_method
+        FROM dbo.Sales;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO

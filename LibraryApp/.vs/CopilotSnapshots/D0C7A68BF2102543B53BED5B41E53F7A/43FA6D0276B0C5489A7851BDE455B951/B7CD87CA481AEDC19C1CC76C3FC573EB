@@ -1,0 +1,92 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_Books_Insert
+    @author_id INT,
+    @pagesNo INT,
+    @item_id INT,
+    @description NVARCHAR(MAX) = NULL,
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.Books (author_id, pagesNo, item_id, description)
+        VALUES (@author_id, @pagesNo, @item_id, @description);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Books_Update
+    @id INT,
+    @author_id INT,
+    @pagesNo INT,
+    @item_id INT,
+    @description NVARCHAR(MAX) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.Books
+        SET author_id = @author_id,
+            pagesNo = @pagesNo,
+            item_id = @item_id,
+            description = @description
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Books_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.Books
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Books_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, author_id, pagesNo, item_id, description
+        FROM dbo.Books
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Books_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, author_id, pagesNo, item_id, description
+        FROM dbo.Books;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO

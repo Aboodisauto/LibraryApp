@@ -1,0 +1,6 @@
+D:\The new Projct Folders\DataAccessLayer\bin\Debug\DataAccessLayer.dll
+D:\The new Projct Folders\DataAccessLayer\bin\Debug\DataAccessLayer.pdb
+D:\The new Projct Folders\DataAccessLayer\obj\Debug\DataAccessLayer.csproj.AssemblyReference.cache
+D:\The new Projct Folders\DataAccessLayer\obj\Debug\DataAccessLayer.csproj.CoreCompileInputs.cache
+D:\The new Projct Folders\DataAccessLayer\obj\Debug\DataAccessLayer.dll
+D:\The new Projct Folders\DataAccessLayer\obj\Debug\DataAccessLayer.pdb

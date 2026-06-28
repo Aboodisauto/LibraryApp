@@ -1,0 +1,127 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\The new Projct Folders\\LibraryApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|d:\\the new projct folders\\libraryapp\\items\\browseitemsfrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|solutionrelative:items\\browseitemsfrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|d:\\the new projct folders\\libraryapp\\items\\browseitemsfrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|solutionrelative:items\\browseitemsfrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55E3BA03-088C-4604-BAF4-889F04094089}|..\\DataAccessLayer\\DataAccessLayer.csproj|d:\\the new projct folders\\dataaccesslayer\\itemdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|D:\\The new Projct Folders\\LibraryApp\\mainfrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|solutionrelative:mainfrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|D:\\The new Projct Folders\\LibraryApp\\mainfrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|solutionrelative:mainfrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|D:\\The new Projct Folders\\LibraryApp\\utilities\\clsutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BC1F191-F155-4F01-A5A4-92643E5DCC2A}|LibraryApp.csproj|solutionrelative:utilities\\clsutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ItemDAL.cs",
+              "DocumentMoniker": "D:\\The new Projct Folders\\DataAccessLayer\\ItemDAL.cs",
+              "RelativeDocumentMoniker": "..\\DataAccessLayer\\ItemDAL.cs",
+              "ToolTip": "D:\\The new Projct Folders\\DataAccessLayer\\ItemDAL.cs",
+              "RelativeToolTip": "..\\DataAccessLayer\\ItemDAL.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAkwEcAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-28T15:38:11.146Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BrowseItemsfrm.cs",
+              "DocumentMoniker": "D:\\The new Projct Folders\\LibraryApp\\Items\\BrowseItemsfrm.cs",
+              "RelativeDocumentMoniker": "Items\\BrowseItemsfrm.cs",
+              "ToolTip": "D:\\The new Projct Folders\\LibraryApp\\Items\\BrowseItemsfrm.cs",
+              "RelativeToolTip": "Items\\BrowseItemsfrm.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAiwBQAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-28T14:43:50.393Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BrowseItemsfrm.cs [Design]",
+              "DocumentMoniker": "D:\\The new Projct Folders\\LibraryApp\\Items\\BrowseItemsfrm.cs",
+              "RelativeDocumentMoniker": "Items\\BrowseItemsfrm.cs",
+              "ToolTip": "D:\\The new Projct Folders\\LibraryApp\\Items\\BrowseItemsfrm.cs [Design]",
+              "RelativeToolTip": "Items\\BrowseItemsfrm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-28T14:41:20.9Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Mainfrm.cs",
+              "DocumentMoniker": "D:\\The new Projct Folders\\LibraryApp\\Mainfrm.cs",
+              "RelativeDocumentMoniker": "Mainfrm.cs",
+              "ToolTip": "D:\\The new Projct Folders\\LibraryApp\\Mainfrm.cs",
+              "RelativeToolTip": "Mainfrm.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAADwvyMAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-27T19:55:00.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Mainfrm.cs [Design]",
+              "DocumentMoniker": "D:\\The new Projct Folders\\LibraryApp\\Mainfrm.cs",
+              "RelativeDocumentMoniker": "Mainfrm.cs",
+              "ToolTip": "D:\\The new Projct Folders\\LibraryApp\\Mainfrm.cs [Design]",
+              "RelativeToolTip": "Mainfrm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-27T15:10:40.378Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "clsUtil.cs",
+              "DocumentMoniker": "D:\\The new Projct Folders\\LibraryApp\\Utilities\\clsUtil.cs",
+              "RelativeDocumentMoniker": "Utilities\\clsUtil.cs",
+              "ToolTip": "D:\\The new Projct Folders\\LibraryApp\\Utilities\\clsUtil.cs",
+              "RelativeToolTip": "Utilities\\clsUtil.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAwwDoAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T16:36:29.019Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

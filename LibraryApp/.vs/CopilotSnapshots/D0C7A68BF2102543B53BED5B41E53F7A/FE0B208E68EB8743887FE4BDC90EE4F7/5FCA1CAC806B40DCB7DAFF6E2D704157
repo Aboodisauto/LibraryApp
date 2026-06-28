@@ -1,0 +1,145 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace DataAccessLayer
+{
+    /// <summary>
+    /// Data access layer for Item entity.
+    /// Uses stored procedures:
+    /// sp_Items_Insert
+    /// sp_Items_Update
+    /// sp_Items_Delete
+    /// sp_Items_GetByID
+    /// sp_Items_GetAll
+    /// </summary>
+    public sealed class ItemDAL
+    {
+        private readonly string _connectionString;
+
+        public ItemDAL()
+        {
+            // Reads connection string named "DefaultConnection" from config
+            _connectionString = ConfigurationManager.ConnectionStrings["DefaultConnection"]?.ConnectionString
+                ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
+        }
+
+        public IEnumerable<Item> GetAll()
+        {
+            var list = new List<Item>();
+
+            using (var conn = new SqlConnection(_connectionString))
+            using (var cmd = new SqlCommand("sp_Items_GetAll", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                conn.Open();
+
+                using (var rdr = cmd.ExecuteReader())
+                {
+                    while (rdr.Read())
+                    {
+                        list.Add(MapReaderToItem(rdr));
+                    }
+                }
+            }
+
+            return list;
+        }
+
+        public Item GetById(int id)
+        {
+            if (id <= 0) throw new ArgumentOutOfRangeException(nameof(id));
+
+            using (var conn = new SqlConnection(_connectionString))
+            using (var cmd = new SqlCommand("sp_Items_GetByID", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add(new SqlParameter("@id", SqlDbType.Int) { Value = id });
+                conn.Open();
+
+                using (var rdr = cmd.ExecuteReader())
+                {
+                    if (rdr.Read())
+                        return MapReaderToItem(rdr);
+                }
+            }
+
+            return null;
+        }
+
+        public int Insert(Item item)
+        {
+            if (item == null) throw new ArgumentNullException(nameof(item));
+
+            using (var conn = new SqlConnection(_connectionString))
+            using (var cmd = new SqlCommand("sp_Items_Insert", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add(new SqlParameter("@item_name", SqlDbType.NVarChar, 250) { Value = item.ItemName ?? (object)DBNull.Value });
+                cmd.Parameters.Add(new SqlParameter("@item_price", SqlDbType.Decimal) { Value = item.ItemPrice });
+                cmd.Parameters.Add(new SqlParameter("@item_image", SqlDbType.NVarChar, -1) { Value = item.ItemImage ?? (object)DBNull.Value });
+                cmd.Parameters.Add(new SqlParameter("@item_description", SqlDbType.NVarChar, -1) { Value = item.ItemDescription ?? (object)DBNull.Value });
+                cmd.Parameters.Add(new SqlParameter("@item_cost", SqlDbType.Decimal) { Value = item.ItemCost });
+                cmd.Parameters.Add(new SqlParameter("@category_id", SqlDbType.Int) { Value = item.CategoryId });
+
+                // assume stored procedure returns new id as scalar
+                conn.Open();
+                var result = cmd.ExecuteScalar();
+
+                return Convert.ToInt32(result);
+            }
+        }
+
+        public void Update(Item item)
+        {
+            if (item == null) throw new ArgumentNullException(nameof(item));
+            if (item.Id <= 0) throw new ArgumentOutOfRangeException(nameof(item.Id));
+
+            using (var conn = new SqlConnection(_connectionString))
+            using (var cmd = new SqlCommand("sp_Items_Update", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add(new SqlParameter("@id", SqlDbType.Int) { Value = item.Id });
+                cmd.Parameters.Add(new SqlParameter("@item_name", SqlDbType.NVarChar, 250) { Value = item.ItemName ?? (object)DBNull.Value });
+                cmd.Parameters.Add(new SqlParameter("@item_price", SqlDbType.Decimal) { Value = item.ItemPrice });
+                cmd.Parameters.Add(new SqlParameter("@item_image", SqlDbType.NVarChar, -1) { Value = item.ItemImage ?? (object)DBNull.Value });
+                cmd.Parameters.Add(new SqlParameter("@item_description", SqlDbType.NVarChar, -1) { Value = item.ItemDescription ?? (object)DBNull.Value });
+                cmd.Parameters.Add(new SqlParameter("@item_cost", SqlDbType.Decimal) { Value = item.ItemCost });
+                cmd.Parameters.Add(new SqlParameter("@category_id", SqlDbType.Int) { Value = item.CategoryId });
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void Delete(int id)
+        {
+            if (id <= 0) throw new ArgumentOutOfRangeException(nameof(id));
+
+            using (var conn = new SqlConnection(_connectionString))
+            using (var cmd = new SqlCommand("sp_Items_Delete", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add(new SqlParameter("@id", SqlDbType.Int) { Value = id });
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        private static Item MapReaderToItem(SqlDataReader rdr)
+        {
+            return new Item
+            {
+                Id = rdr.GetInt32(rdr.GetOrdinal("id")),
+                ItemName = rdr.IsDBNull(rdr.GetOrdinal("item_name")) ? null : rdr.GetString(rdr.GetOrdinal("item_name")),
+                ItemPrice = rdr.IsDBNull(rdr.GetOrdinal("item_price")) ? 0m : rdr.GetDecimal(rdr.GetOrdinal("item_price")),
+                ItemImage = rdr.IsDBNull(rdr.GetOrdinal("item_image")) ? null : rdr.GetString(rdr.GetOrdinal("item_image")),
+                ItemDescription = rdr.IsDBNull(rdr.GetOrdinal("item_description")) ? null : rdr.GetString(rdr.GetOrdinal("item_description")),
+                ItemCost = rdr.IsDBNull(rdr.GetOrdinal("item_cost")) ? 0m : rdr.GetDecimal(rdr.GetOrdinal("item_cost")),
+                CategoryId = rdr.IsDBNull(rdr.GetOrdinal("category_id")) ? 0 : rdr.GetInt32(rdr.GetOrdinal("category_id"))
+            };
+        }
+    }
+}

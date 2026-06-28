@@ -1,0 +1,89 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_Users_Insert
+    @UserName NVARCHAR(50),
+    @Password NVARCHAR(16),
+    @permissions INT,
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.Users (UserName, [Password], permissions)
+        VALUES (@UserName, @Password, @permissions);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Users_Update
+    @id INT,
+    @UserName NVARCHAR(50),
+    @Password NVARCHAR(16),
+    @permissions INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.Users
+        SET UserName = @UserName,
+            [Password] = @Password,
+            permissions = @permissions
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Users_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.Users
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Users_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, UserName, [Password], permissions
+        FROM dbo.Users
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Users_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, UserName, [Password], permissions
+        FROM dbo.Users;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO

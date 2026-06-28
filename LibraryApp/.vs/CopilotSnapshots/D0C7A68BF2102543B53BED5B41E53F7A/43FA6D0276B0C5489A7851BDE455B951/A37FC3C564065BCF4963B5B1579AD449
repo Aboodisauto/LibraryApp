@@ -1,0 +1,89 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_BranchInventory_Insert
+    @item_id INT,
+    @stock INT,
+    @branch_id INT,
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.BranchInventory (item_id, stock, branch_id)
+        VALUES (@item_id, @stock, @branch_id);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_BranchInventory_Update
+    @id INT,
+    @item_id INT,
+    @stock INT,
+    @branch_id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.BranchInventory
+        SET item_id = @item_id,
+            stock = @stock,
+            branch_id = @branch_id
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_BranchInventory_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.BranchInventory
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_BranchInventory_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, item_id, stock, branch_id
+        FROM dbo.BranchInventory
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_BranchInventory_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, item_id, stock, branch_id
+        FROM dbo.BranchInventory;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO

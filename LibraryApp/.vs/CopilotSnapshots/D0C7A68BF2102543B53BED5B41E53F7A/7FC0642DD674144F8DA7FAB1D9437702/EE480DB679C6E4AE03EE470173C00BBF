@@ -1,0 +1,164 @@
+﻿using BussinessLayer;
+using LibraryApp.Utilities;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace LibraryApp.Items
+{
+    public partial class AddUpdateItemfrm : Form
+    {
+        Item item;
+        enum EditMode { Add,
+            Update
+        }
+        EditMode mode;
+        string ImagePath;
+        public AddUpdateItemfrm()
+        {
+            InitializeComponent();
+            item = new Item();
+            mode = EditMode.Add;
+            _FillCategoriesComboBox();
+            _resetFields();
+        }
+        public AddUpdateItemfrm(int itemID)
+        {
+            InitializeComponent();
+            item = Item.FindItem(itemID);
+            _FillCategoriesComboBox();
+            if (item == null)
+            {
+                MessageBox.Show("Item not found.", "Error");
+                this.Close();
+            }
+            else
+            {
+                mode = EditMode.Update;
+                FillFormWithItemData();
+            }
+        }
+
+        private void FillFormWithItemData()
+        {
+            tbItenName.Text = item.item_name;
+            tbItemDescription.Text = item.item_description;
+            nudCost.Value = item.item_cost;
+            nudPrice.Value = item.item_price;
+            if(item.item_image != null && item.item_image != "")
+            {
+                pictureBox1.Image = Image.FromFile(item.item_image);
+            }
+            comboBox1.SelectedValue = item.category_id;
+        }
+        private void _resetFields()
+        {
+            //set every compenent to default value
+            tbItenName.Text = "";
+            tbItemDescription.Text = "";
+            nudCost.Value = 0;
+            nudPrice.Value = 0;
+            comboBox1.SelectedIndex = 0;
+
+        }
+
+        private void closebtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private bool HandleImage()
+        {
+            if(item.item_image != ImagePath)
+            {
+                if(item.item_image != "")
+                {
+                    if(File.Exists(item.item_image))
+                    {
+                        try
+                        {
+                            File.Delete(item.item_image);
+                        }catch(Exception ex)
+                        {
+
+                        }
+                    }
+                }
+                if(pictureBox1.ImageLocation != null)
+                {
+                    string newImagePath = string.Empty;
+                    if(clsUtil.HandleFileSaving(ref newImagePath))
+                    {
+                        item.item_image = newImagePath;
+                        return true;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Error Copying The File");
+                        return false;
+                    }
+                }
+            }
+            return false;
+        }
+        private List<KeyValuePair<string,int>> _FillTheList()
+        {
+            DataTable categoriesDT = Category.GetAllCategories();
+            List<KeyValuePair<string, int>> categoriesList = new List<KeyValuePair<string, int>>();
+            foreach (DataRow row in categoriesDT.Rows)
+            {
+                categoriesList.Add(new KeyValuePair<string, int>(
+                    row["Name"].ToString(),
+                    (int)row["Id"]
+                ));
+            }
+            return categoriesList;
+        }
+        private void _FillCategoriesComboBox()
+        {
+            List<KeyValuePair<string, int>> categoriesList = _FillTheList();
+            comboBox1.DataSource = categoriesList;
+            comboBox1.DisplayMember = "Key";
+            comboBox1.ValueMember = "Value";
+        }
+        private void FillItemWithData()
+        {
+            item.item_name = tbItenName.Text;
+            item.item_description = tbItemDescription.Text;
+            item.item_cost = nudCost.Value;
+            item.item_price = nudPrice.Value;
+            item.category_id = (int)comboBox1.SelectedValue;
+            if (!HandleImage())
+                return;
+        }
+        private void savebtn_Click(object sender, EventArgs e)
+        {
+            
+            
+        }
+
+        private void lbAddPicture_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            openFileDialog1.InitialDirectory = "C:";
+            openFileDialog1 .Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif";
+            openFileDialog1.Title = "Select an Image";
+            if(openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                ImagePath = openFileDialog1.FileName;
+                pictureBox1.Image = Image.FromFile(ImagePath);
+            }
+        }
+
+        private void AddUpdateItemfrm_Load(object sender, EventArgs e)
+        {
+            _FillCategoriesComboBox();
+        }
+    }
+}

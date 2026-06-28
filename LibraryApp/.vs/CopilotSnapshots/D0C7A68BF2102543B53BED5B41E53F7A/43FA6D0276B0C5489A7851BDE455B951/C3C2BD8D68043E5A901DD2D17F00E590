@@ -1,0 +1,95 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_Branches_Insert
+    @BranchName NVARCHAR(50),
+    @Address NVARCHAR(50),
+    @PhoneNo1 NVARCHAR(20),
+    @PhoneNo2 NVARCHAR(20),
+    @Email NVARCHAR(50),
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.Branches (BranchName, Address, PhoneNo1, PhoneNo2, Email)
+        VALUES (@BranchName, @Address, @PhoneNo1, @PhoneNo2, @Email);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Branches_Update
+    @id INT,
+    @BranchName NVARCHAR(50),
+    @Address NVARCHAR(50),
+    @PhoneNo1 NVARCHAR(20),
+    @PhoneNo2 NVARCHAR(20),
+    @Email NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.Branches
+        SET BranchName = @BranchName,
+            Address = @Address,
+            PhoneNo1 = @PhoneNo1,
+            PhoneNo2 = @PhoneNo2,
+            Email = @Email
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Branches_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.Branches
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Branches_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, BranchName, Address, PhoneNo1, PhoneNo2, Email
+        FROM dbo.Branches
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Branches_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, BranchName, Address, PhoneNo1, PhoneNo2, Email
+        FROM dbo.Branches;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO

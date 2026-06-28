@@ -1,0 +1,92 @@
+﻿CREATE OR ALTER PROCEDURE dbo.sp_SalesItem_Insert
+    @item_id INT,
+    @quantity INT,
+    @price MONEY,
+    @sales_id INT,
+    @NewID INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        INSERT INTO dbo.SalesItem (item_id, quantity, price, sales_id)
+        VALUES (@item_id, @quantity, @price, @sales_id);
+
+        SET @NewID = CONVERT(INT, SCOPE_IDENTITY());
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_SalesItem_Update
+    @id INT,
+    @item_id INT,
+    @quantity INT,
+    @price MONEY,
+    @sales_id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE dbo.SalesItem
+        SET item_id = @item_id,
+            quantity = @quantity,
+            price = @price,
+            sales_id = @sales_id
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_SalesItem_Delete
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.SalesItem
+        WHERE [id] = @id;
+
+        SELECT @@ROWCOUNT AS RowsAffected;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_SalesItem_GetByID
+    @id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, item_id, quantity, price, sales_id
+        FROM dbo.SalesItem
+        WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_SalesItem_GetAll
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        SELECT id, item_id, quantity, price, sales_id
+        FROM dbo.SalesItem;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO
